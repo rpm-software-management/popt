@@ -14,6 +14,7 @@ RUN dnf -y install \
   binutils \
   libasan \
   libubsan \
+  scdoc \
   && dnf clean all
 
 COPY . .

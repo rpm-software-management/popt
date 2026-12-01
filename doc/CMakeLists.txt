@@ -18,7 +18,19 @@ if(BUILD_DOCUMENTATION)
 	install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/html TYPE DOC)
 endif()
 
-install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../popt.3
+find_program(SCDOC NAMES scdoc)
+if(NOT SCDOC)
+	message(FATAL_ERROR "scdoc is required to generate the popt(3) man page")
+endif()
+mark_as_advanced(SCDOC)
+
+add_custom_command(OUTPUT popt.3 COMMAND
+		${SCDOC} < ${CMAKE_CURRENT_SOURCE_DIR}/popt.3.scd
+		> ${CMAKE_CURRENT_BINARY_DIR}/popt.3
+		DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/popt.3.scd)
+add_custom_target(man ALL DEPENDS popt.3)
+
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/popt.3
 	DESTINATION ${CMAKE_INSTALL_MANDIR}/man3)
 
 install(FILES
