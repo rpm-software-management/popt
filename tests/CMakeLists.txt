@@ -22,6 +22,13 @@ foreach (TESTPROG ${TEST_PROGRAMS})
 	BuildTest(${TESTPROG})
 endforeach()
 
+BuildTest(testversion)
+target_compile_definitions(testversion PRIVATE
+	POPT_EXPECTED_VERSION="${PROJECT_VERSION}"
+)
+add_test(NAME testversion COMMAND testversion)
+set_tests_properties(testversion PROPERTIES FIXTURES_REQUIRED testit_fixture)
+
 configure_file(test-poptrc.in test-poptrc @ONLY)
 
 find_program (SH_PROGRAM sh)

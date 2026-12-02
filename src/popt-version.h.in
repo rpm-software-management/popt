@@ -1,0 +1,10 @@
+#ifndef H_POPT_VERSION
+#define H_POPT_VERSION
+
+/* These describe the headers, not a separately loaded library. */
+#define POPT_VERSION_STRING "@PROJECT_VERSION@"
+#define POPT_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define POPT_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define POPT_VERSION_PATCH @POPT_VERSION_PATCH@
+
+#endif
