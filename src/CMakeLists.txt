@@ -4,6 +4,13 @@
 add_compile_definitions(POPT_SYSCONFDIR="${CMAKE_INSTALL_FULL_SYSCONFDIR}")
 add_compile_definitions(PACKAGE="${PROJECT_NAME}")
 
+# Generate the public header version from the project version.
+set(POPT_VERSION_PATCH "${PROJECT_VERSION_PATCH}")
+if (POPT_VERSION_PATCH STREQUAL "")
+	set(POPT_VERSION_PATCH 0)
+endif()
+configure_file(popt-version.h.in popt-version.h @ONLY)
+
 # Setup library target
 add_library(popt SHARED
 	popt.c
@@ -17,6 +24,7 @@ add_library(popt SHARED
 
 target_include_directories(popt PUBLIC
 	$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>
+	$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
 	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
@@ -30,7 +38,7 @@ set_target_properties(popt PROPERTIES
 	C_STANDARD 99
 	C_STANDARD_REQUIRED ON
 	C_EXTENSIONS ON
-	PUBLIC_HEADER popt.h
+	PUBLIC_HEADER "popt.h;${CMAKE_CURRENT_BINARY_DIR}/popt-version.h"
 	LINK_FLAGS "-Wl,--no-undefined -Wl,--version-script,\"${PROJECT_SOURCE_DIR}/src/libpopt.vers\""
 )
 

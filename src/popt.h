@@ -8,6 +8,8 @@
 #ifndef H_POPT
 #define H_POPT
 
+#include <popt-version.h>
+
 #include <stdio.h>			/* for FILE * */
 
 /**
