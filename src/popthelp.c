@@ -32,9 +32,9 @@
 NORETURN
 static void displayArgs(poptContext con,
 		UNUSED(enum poptCallbackReason foo),
-		struct poptOption * key, 
+		const struct poptOption * key,
 		UNUSED(const char * arg),
-		UNUSED(void * data))
+		UNUSED(const void * data))
 {
     if (key->shortName == '?')
 	poptPrintHelp(con, stdout, 0);

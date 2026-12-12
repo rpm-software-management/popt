@@ -8,10 +8,10 @@ static int pass2 = 0;
 static void option_callback(UNUSED(poptContext con),
 		UNUSED(enum poptCallbackReason reason),
 		const struct poptOption * opt,
-		char * arg, void * data)
+		const char * arg, const void * data)
 {
     if (pass2)
-	fprintf(stdout, "callback: %c %s %s ", opt->val, (char *) data, arg);
+	fprintf(stdout, "callback: %c %s %s ", opt->val, (const char *) data, arg);
 }
 
 static int arg1 = 0;
